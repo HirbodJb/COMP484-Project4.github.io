@@ -10,9 +10,42 @@ main { max-width: 610px; margin: auto; padding: 24px 16px; }
 header { border-top: 5px solid #aa2036; }
 h1 { margin: 12px 0 0; font: bold clamp(2rem, 5vw, 3rem)/1.2 Georgia, serif; }
 header p { margin: 6px 0 20px; }
-section { background: white; border: 1px solid #d7d4cc; padding: 16px 20px; }
-.stats { display: flex; flex-wrap: wrap; gap: 20px; color: #595650; font-variant-numeric: tabular-nums; }
+section { background: white; border: 1px solid #d7d4cc; border-radius: 12px 12px 0 0; padding: 16px 20px; }
+/* I put the score and clock on a dark strip so they are easy to spot above the map. */
+.stats {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  align-items: center;
+  margin: -16px -20px 14px;
+  padding: 10px 16px;
+  border-radius: 11px 11px 0 0;
+  background: #272327;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+#round, .metric { font-size: .75rem; font-weight: bold; text-transform: uppercase; letter-spacing: .07em; }
+.metric { padding-left: 14px; border-left: 1px solid #655e65; color: #ded7dc; }
+.metric strong { display: block; width: fit-content; font-size: clamp(1.65rem, 5vw, 2.1rem); line-height: 1.1; letter-spacing: 0; }
+#score { color: #a6f587; }
+#time { color: #ffce73; }
+@media (prefers-reduced-motion: no-preference) {
+  #score.earned { animation: point-pop .4s ease-out; }
+  #time.running::after {
+    content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 5px;
+    border-radius: 50%; background: currentColor; vertical-align: middle;
+    animation: clock-beat 1s ease-in-out infinite alternate;
+  }
+}
+@keyframes point-pop { 45% { transform: scale(1.16); } }
+@keyframes clock-beat { to { opacity: .35; } }
 h2 { margin: 12px 0 0; font-size: 1.4rem; }
+#prompt:has(.target-name) { font-size: .78rem; color: #645a60; }
+.target-name {
+  display: block;
+  margin-top: 2px;
+  color: #8e1d34;
+  font: bold clamp(1.65rem, 5vw, 2.05rem)/1.15 Georgia, serif;
+}
 #feedback { margin: 4px 0 12px; }
 button {
   font: inherit;

@@ -166,6 +166,7 @@ function startGame() {
   scoreLabel.textContent = "0/" + locations.length;
   // I start timing when the player presses Start so map loading time is excluded.
   startTime = Date.now();
+  clock.classList.add("running");
   updateTime();
   timer = setInterval(updateTime, 1000);
   showQuestion();
@@ -174,8 +175,13 @@ function startGame() {
 function showQuestion() {
   // I clear the last answer when the player moves on, so they can first see what they missed.
   if (highlight) highlight.setMap(null);
+  scoreLabel.classList.remove("earned");
   document.getElementById("round").textContent = "Round " + (round + 1) + " of " + locations.length;
-  question.textContent = "Find " + locations[round].name;
+  // I keep "Find" small so the building name is the first thing the player sees.
+  const building = document.createElement("strong");
+  building.className = "target-name";
+  building.textContent = locations[round].name;
+  question.replaceChildren("Find ", building);
   feedback.textContent = "Double-click its building on the map.";
   action.hidden = true;
   acceptingGuess = true;
@@ -193,7 +199,11 @@ function checkAnswer(event) {
   const polygon = google.maps.geometry.poly;
   const correct = polygon.containsLocation(event.latLng, highlight)
     || polygon.isLocationOnEdge(event.latLng, highlight);
-  if (correct) score++;
+  if (correct) {
+    score++;
+    // I give the score a quick pop when the player earns a point.
+    scoreLabel.classList.add("earned");
+  }
   scoreLabel.textContent = score + "/" + locations.length;
 
   // I draw the same outline I checked so the player sees exactly where a guess counts.
@@ -213,6 +223,7 @@ function checkAnswer(event) {
   if (round === locations.length) {
     // I stop on the fifth guess and read the clock once more to capture the finish time.
     clearInterval(timer);
+    clock.classList.remove("running");
     updateTime();
     question.textContent = "You found " + score + " of " + locations.length + " in " + clock.textContent + ".";
     action.textContent = "Play again";
@@ -246,6 +257,7 @@ function initMap() {
 
 function mapUnavailable() {
   clearInterval(timer);
+  clock.classList.remove("running");
   acceptingGuess = false;
   action.disabled = true;
   feedback.textContent = "Google Maps could not load. Check the connection and browser key, then reload.";
