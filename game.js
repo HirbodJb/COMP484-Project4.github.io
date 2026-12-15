@@ -221,14 +221,15 @@ function initMap() {
   // I use satellite view to show rooftops. I turn off gestures, shortcuts and
   // controls so a double-click guesses a location without moving the map.
   map = new google.maps.Map(document.getElementById("map"), {
-    center: { lat: 34.2409, lng: -118.5306 }, zoom: 17, tilt: 0,
+    center: { lat: 34.23995, lng: -118.52755 }, zoom: 17, tilt: 0,
+    isFractionalZoomEnabled: true,
     mapTypeId: "satellite", gestureHandling: "none", disableDefaultUI: true,
     disableDoubleClickZoom: true, keyboardShortcuts: false, clickableIcons: false
   });
-  // I frame the main campus from Nordhoff to Lassen, including the athletic fields.
-  // I fit these same limits on resize so a narrow window still shows the campus.
-  const campus = { south: 34.2353, north: 34.2490, west: -118.5345, east: -118.5230 };
-  function fitCampus() { map.fitBounds(campus, 12); }
+  // I use the marked campus area, from Nordhoff up to the playing fields.
+  // The west edge includes both wings of Valera Hall so every answer is playable.
+  const campus = { south: 34.2353, north: 34.2446, west: -118.53255, east: -118.52255 };
+  function fitCampus() { map.fitBounds(campus, 0); }
   fitCampus();
   window.addEventListener("resize", fitCampus);
   map.addListener("dblclick", checkAnswer);
