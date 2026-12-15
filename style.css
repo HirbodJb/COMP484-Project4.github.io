@@ -6,7 +6,7 @@ body {
   color: #292823;
   font: 1rem/1.5 Arial, sans-serif;
 }
-main { max-width: 920px; margin: auto; padding: 24px 16px; }
+main { max-width: 1160px; margin: auto; padding: 24px 16px; }
 header { border-top: 5px solid #aa2036; }
 h1 { margin: 12px 0 0; font: bold clamp(2rem, 5vw, 3rem)/1.2 Georgia, serif; }
 header p { margin: 6px 0 20px; }
@@ -26,4 +26,4 @@ button {
 }
 button:disabled { background: #666; cursor: default; }
 /* I give Maps a real height because an empty div would collapse before it loads. */
-#map { height: clamp(320px, 55vh, 540px); background: #e4e3dc; }
+#map { height: clamp(440px, 72vh, 820px); background: #e4e3dc; }

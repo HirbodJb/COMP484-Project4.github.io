@@ -1,11 +1,145 @@
-// I used the campus map to choose the buildings. Each box is an approximate
-// answer area around a building, so the player can aim for more than one point.
+// I follow each building’s outside walls in order. Maps closes the last edge for me.
+// Footprints © OpenStreetMap contributors, ODbL: https://www.openstreetmap.org/copyright
 const locations = [
-  { name: "C.R. Johnson Auditorium", bounds: { north: 34.24155, south: 34.24131, west: -118.52910, east: -118.52878 } },
-  { name: "Bayramian Hall", bounds: { north: 34.24047, south: 34.24015, west: -118.53125, east: -118.53035 } },
-  { name: "Arbor Grill", bounds: { north: 34.24131, south: 34.24105, west: -118.52982, east: -118.52950 } },
-  { name: "Valera Hall", bounds: { north: 34.23996, south: 34.23954, west: -118.53248, east: -118.53178 } },
-  { name: "Bookstein Hall", bounds: { north: 34.24224, south: 34.24166, west: -118.53091, east: -118.53023 } }
+  {
+    name: "C.R. Johnson Auditorium",
+    path: [
+      { lat: 34.2413688, lng: -118.5288360 },
+      { lat: 34.2413568, lng: -118.5288709 },
+      { lat: 34.2413387, lng: -118.5288774 },
+      { lat: 34.2413414, lng: -118.5289415 },
+      { lat: 34.2413377, lng: -118.5290063 },
+      { lat: 34.2413549, lng: -118.5290112 },
+      { lat: 34.2413668, lng: -118.5290459 },
+      { lat: 34.2414948, lng: -118.5289980 },
+      { lat: 34.2415160, lng: -118.5289866 },
+      { lat: 34.2415196, lng: -118.5289014 },
+      { lat: 34.2414955, lng: -118.5288869 }
+    ]
+  },
+  {
+    name: "Bayramian Hall",
+    path: [
+      { lat: 34.2406440, lng: -118.5307243 },
+      { lat: 34.2406443, lng: -118.5301423 },
+      { lat: 34.2405431, lng: -118.5301415 },
+      { lat: 34.2405428, lng: -118.5301832 },
+      { lat: 34.2403077, lng: -118.5301814 },
+      { lat: 34.2403060, lng: -118.5304902 },
+      { lat: 34.2402555, lng: -118.5304898 },
+      { lat: 34.2402551, lng: -118.5305782 },
+      { lat: 34.2402376, lng: -118.5305781 },
+      { lat: 34.2402358, lng: -118.5309117 },
+      { lat: 34.2401988, lng: -118.5309114 },
+      { lat: 34.2401992, lng: -118.5308244 },
+      { lat: 34.2400119, lng: -118.5308229 },
+      { lat: 34.2400107, lng: -118.5310420 },
+      { lat: 34.2399226, lng: -118.5310413 },
+      { lat: 34.2399223, lng: -118.5311001 },
+      { lat: 34.2399771, lng: -118.5311006 },
+      { lat: 34.2399764, lng: -118.5312380 },
+      { lat: 34.2402478, lng: -118.5312401 },
+      { lat: 34.2402474, lng: -118.5313233 },
+      { lat: 34.2403768, lng: -118.5313244 },
+      { lat: 34.2403761, lng: -118.5314451 },
+      { lat: 34.2406941, lng: -118.5314476 },
+      { lat: 34.2406981, lng: -118.5307220 }
+    ]
+  },
+  {
+    name: "Arbor Grill",
+    path: [
+      { lat: 34.2413171, lng: -118.5297650 },
+      { lat: 34.2413177, lng: -118.5295959 },
+      { lat: 34.2412968, lng: -118.5295960 },
+      { lat: 34.2412963, lng: -118.5295615 },
+      { lat: 34.2410475, lng: -118.5295638 },
+      { lat: 34.2410478, lng: -118.5297653 },
+      { lat: 34.2412679, lng: -118.5297652 }
+    ]
+  },
+  {
+    name: "Valera Hall",
+    path: [
+      { lat: 34.2398384, lng: -118.5323208 },
+      { lat: 34.2401727, lng: -118.5322458 },
+      { lat: 34.2401485, lng: -118.5320888 },
+      { lat: 34.2402123, lng: -118.5320748 },
+      { lat: 34.2402061, lng: -118.5320348 },
+      { lat: 34.2401424, lng: -118.5320488 },
+      { lat: 34.2401234, lng: -118.5319248 },
+      { lat: 34.2397963, lng: -118.5319978 },
+      { lat: 34.2397987, lng: -118.5320138 },
+      { lat: 34.2397774, lng: -118.5320138 },
+      { lat: 34.2397788, lng: -118.5319738 },
+      { lat: 34.2397660, lng: -118.5319738 },
+      { lat: 34.2397699, lng: -118.5319555 },
+      { lat: 34.2397476, lng: -118.5319563 },
+      { lat: 34.2397158, lng: -118.5319566 },
+      { lat: 34.2397170, lng: -118.5320158 },
+      { lat: 34.2396966, lng: -118.5320158 },
+      { lat: 34.2397000, lng: -118.5319998 },
+      { lat: 34.2393734, lng: -118.5319268 },
+      { lat: 34.2393568, lng: -118.5320368 },
+      { lat: 34.2392903, lng: -118.5320228 },
+      { lat: 34.2392843, lng: -118.5320628 },
+      { lat: 34.2392931, lng: -118.5320648 },
+      { lat: 34.2393508, lng: -118.5320768 },
+      { lat: 34.2393256, lng: -118.5322448 },
+      { lat: 34.2396537, lng: -118.5323168 },
+      { lat: 34.2396544, lng: -118.5323118 },
+      { lat: 34.2396859, lng: -118.5323188 },
+      { lat: 34.2396877, lng: -118.5323068 },
+      { lat: 34.2397197, lng: -118.5323088 },
+      { lat: 34.2397191, lng: -118.5323258 },
+      { lat: 34.2397490, lng: -118.5323261 },
+      { lat: 34.2397764, lng: -118.5323268 },
+      { lat: 34.2397773, lng: -118.5323058 },
+      { lat: 34.2398045, lng: -118.5323078 },
+      { lat: 34.2398060, lng: -118.5323168 },
+      { lat: 34.2398368, lng: -118.5323098 }
+    ]
+  },
+  {
+    name: "Bookstein Hall",
+    path: [
+      { lat: 34.2421479, lng: -118.5306021 },
+      { lat: 34.2421879, lng: -118.5305534 },
+      { lat: 34.2421052, lng: -118.5304549 },
+      { lat: 34.2420690, lng: -118.5304990 },
+      { lat: 34.2417950, lng: -118.5301729 },
+      { lat: 34.2417899, lng: -118.5301791 },
+      { lat: 34.2417712, lng: -118.5301568 },
+      { lat: 34.2417772, lng: -118.5301494 },
+      { lat: 34.2417171, lng: -118.5300779 },
+      { lat: 34.2416507, lng: -118.5301590 },
+      { lat: 34.2416681, lng: -118.5301798 },
+      { lat: 34.2416496, lng: -118.5302023 },
+      { lat: 34.2416914, lng: -118.5302520 },
+      { lat: 34.2416541, lng: -118.5302975 },
+      { lat: 34.2415335, lng: -118.5301541 },
+      { lat: 34.2414536, lng: -118.5302516 },
+      { lat: 34.2414752, lng: -118.5302772 },
+      { lat: 34.2414683, lng: -118.5302855 },
+      { lat: 34.2418613, lng: -118.5307531 },
+      { lat: 34.2418624, lng: -118.5307644 },
+      { lat: 34.2418699, lng: -118.5307813 },
+      { lat: 34.2418798, lng: -118.5307981 },
+      { lat: 34.2418961, lng: -118.5308188 },
+      { lat: 34.2419099, lng: -118.5308316 },
+      { lat: 34.2419238, lng: -118.5308420 },
+      { lat: 34.2419350, lng: -118.5308481 },
+      { lat: 34.2419408, lng: -118.5308497 },
+      { lat: 34.2420943, lng: -118.5310370 },
+      { lat: 34.2421005, lng: -118.5310296 },
+      { lat: 34.2421196, lng: -118.5310528 },
+      { lat: 34.2422386, lng: -118.5309115 },
+      { lat: 34.2423554, lng: -118.5310540 },
+      { lat: 34.2424364, lng: -118.5309577 },
+      { lat: 34.2424158, lng: -118.5309326 },
+      { lat: 34.2424207, lng: -118.5309267 }
+    ]
+  }
 ];
 
 const action = document.getElementById("action");
@@ -52,20 +186,20 @@ function checkAnswer(event) {
   if (!acceptingGuess || !event.latLng) return;
   acceptingGuess = false;
 
-  // I turn the four edges of this building into a Google Maps boundary.
-  // contains() checks whether the latitude AND longitude of the double-click
-  // fall inside that box. A click on its edge counts too.
-  const bounds = new google.maps.LatLngBounds(locations[round].bounds);
-  const correct = bounds.contains(event.latLng);
+  // I make the building's outline first, so angled wings and corners count correctly.
+  highlight = new google.maps.Polygon({ paths: locations[round].path, clickable: false });
+  // I test the actual double-click against that outline. I also count a click
+  // directly on a wall, so the player can aim anywhere inside or on the edge.
+  const polygon = google.maps.geometry.poly;
+  const correct = polygon.containsLocation(event.latLng, highlight)
+    || polygon.isLocationOnEdge(event.latLng, highlight);
   if (correct) score++;
   scoreLabel.textContent = score + "/" + locations.length;
 
-  // I draw the same box I checked so the player sees exactly where a guess counts.
+  // I draw the same outline I checked so the player sees exactly where a guess counts.
   const color = correct ? "#187442" : "#ba2738";
-  highlight = new google.maps.Rectangle({
-    map, bounds, clickable: false, strokeColor: color, strokeWeight: 3,
-    fillColor: color, fillOpacity: 0.45
-  });
+  highlight.setOptions({ strokeColor: color, strokeWeight: 2, fillColor: color, fillOpacity: 0.35 });
+  highlight.setMap(map);
   feedback.textContent = correct ? "Correct! The building is outlined in green."
     : "Incorrect. The building is outlined in red.";
   round++;
@@ -91,14 +225,14 @@ function initMap() {
     mapTypeId: "satellite", gestureHandling: "none", disableDefaultUI: true,
     disableDoubleClickZoom: true, keyboardShortcuts: false, clickableIcons: false
   });
-  // I fit all five answer boxes again if the window changes size.
-  const campus = new google.maps.LatLngBounds();
-  for (const location of locations) campus.union(new google.maps.LatLngBounds(location.bounds));
-  function fitCampus() { map.fitBounds(campus, 25); }
+  // I frame the main campus from Nordhoff to Lassen, including the athletic fields.
+  // I fit these same limits on resize so a narrow window still shows the campus.
+  const campus = { south: 34.2353, north: 34.2490, west: -118.5345, east: -118.5230 };
+  function fitCampus() { map.fitBounds(campus, 12); }
   fitCampus();
   window.addEventListener("resize", fitCampus);
   map.addListener("dblclick", checkAnswer);
-  feedback.textContent = "Press Start game when you’re ready.";
+  feedback.textContent = "Press Start game when you're ready.";
   action.disabled = false;
   action.onclick = startGame;
 }
@@ -114,7 +248,7 @@ function mapUnavailable() {
 if (MAPS_BROWSER_KEY.trim()) {
   window.gm_authFailure = mapUnavailable;
   const script = document.createElement("script");
-  script.src = "https://maps.googleapis.com/maps/api/js?loading=async&callback=initMap&key=" + encodeURIComponent(MAPS_BROWSER_KEY);
+  script.src = "https://maps.googleapis.com/maps/api/js?libraries=geometry&loading=async&callback=initMap&key=" + encodeURIComponent(MAPS_BROWSER_KEY);
   script.async = true;
   script.onerror = mapUnavailable;
   document.head.appendChild(script);
