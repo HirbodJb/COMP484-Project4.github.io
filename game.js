@@ -197,8 +197,14 @@ function checkAnswer(event) {
   scoreLabel.textContent = score + "/" + locations.length;
 
   // I draw the same outline I checked so the player sees exactly where a guess counts.
-  const color = correct ? "#187442" : "#ba2738";
-  highlight.setOptions({ strokeColor: color, strokeWeight: 2, fillColor: color, fillOpacity: 0.35 });
+  // I use a bright, thicker green edge so a correct guess stands out over trees and rooftops.
+  const color = correct ? "#39ff14" : "#ba2738";
+  highlight.setOptions({
+    strokeColor: color,
+    strokeWeight: correct ? 4 : 2,
+    fillColor: color,
+    fillOpacity: 0.35
+  });
   highlight.setMap(map);
   feedback.textContent = correct ? "Correct! The building is outlined in green."
     : "Incorrect. The building is outlined in red.";
