@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSUN Campus Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>CSUN Campus Challenge</h1>
+      <p>Double-click the map to find each of the five campus locations.</p>
+    </header>
+    <!-- I keep the question and time above the map so both stay visible during a round. -->
+    <section aria-label="Game controls">
+      <div class="stats">
+        <span id="round">5 locations</span>
+        <span>Score <strong id="score">0/5</strong></span>
+        <span>Time <strong id="time">0:00</strong></span>
+      </div>
+      <h2 id="prompt">Know your way around CSUN?</h2>
+      <p id="feedback" role="status">Loading the campus map…</p>
+      <button id="action" disabled>Start game</button>
+    </section>
+    <!-- I use one map for all five rounds so the campus stays in the same place. -->
+    <div id="map" aria-label="Map of the CSUN campus"></div>
+  </main>
+  <script src="config.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
